@@ -1,51 +1,14 @@
 
-name: Smart Dictionary0.1 APK
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Get project
-        uses: actions/checkout@v4
-
       - name: Check project files
+        shell: bash
         run: |
-          echo "Current directory:"
+          echo "ROOT:"
           pwd
-          echo "Root directory:"
-          ls -la
-          echo "Assets directory:"
-          ls -la assets/
-          echo "Data directory:"
-          ls -la assets/data/
-          echo "Images directory:"
-          ls -la assets/images/
-          echo "Checking dictionary file:"
-          test -f assets/data/dictionary.json
-
-      - name: Install Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Get dependencies
-        run: flutter pub get
-
-      - name: Build APK
-        run: flutter build apk --release
-
-      - name: Save APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Smart-Dictionary0.1-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          echo "ASSET NAMES:"
+          find . -maxdepth 4 -print
+          echo "ASSET DETAILS:"
+          find . -maxdepth 4 -type f -printf '%p\n'
+          echo "CHECK DICTIONARY:"
+          find . -type f -iname '*dictionary*'
+          echo "CHECK IMAGES:"
+          find . -type d -iname '*images*'
